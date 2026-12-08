@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" role="img" aria-labelledby="t d" font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic',sans-serif">
+  <title id="t">暗号資産マイニングのしくみ</title>
+  <desc id="d">上の段は「くじ引き」。新しいブロックの候補（前のブロックのハッシュ、取引データ、ナンス）をハッシュ関数SHA-256にかけ、ナンスを1、2、3と変えながら何度も計算する。先頭に0がたくさん並ぶハッシュ値が出たら当たり。下の段は「鎖につなぐ」。当たった人は新しいブロックを鎖の最後につなぎ、新しく発行されたコインと手数料を報酬として受け取る。各ブロックは前のブロックのハッシュを持っているので、昔のブロックを書き換えると、それ以降がすべて合わなくなる。</desc>
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#455a64"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="460" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" text-anchor="middle" font-size="19" font-weight="700" fill="#263238">マイニング ＝ ハッシュの「くじ引き」で、ブロックをつなぐ権利を勝ち取る</text>
+
+  <!-- 上の段：くじ引き -->
+  <rect x="16" y="52" width="728" height="210" rx="12" fill="#f5f7fa" stroke="#90a4ae"/>
+  <text x="32" y="78" font-size="14" font-weight="700" fill="#37474f">① くじ引き（ナンス探し）：答えが出るまでひたすら計算する</text>
+
+  <rect x="36" y="92" width="196" height="138" rx="10" fill="#e8eaf6" stroke="#3949ab"/>
+  <text x="134" y="113" text-anchor="middle" font-size="13" font-weight="700" fill="#1a237e">新しいブロック（候補）</text>
+  <rect x="48" y="124" width="172" height="26" rx="5" fill="#ffffff" stroke="#9fa8da"/>
+  <text x="134" y="142" text-anchor="middle" font-size="12" fill="#1a237e">前のブロックのハッシュ</text>
+  <rect x="48" y="156" width="172" height="26" rx="5" fill="#ffffff" stroke="#9fa8da"/>
+  <text x="134" y="174" text-anchor="middle" font-size="12" fill="#1a237e">取引データ（送金の記録）</text>
+  <rect x="48" y="188" width="172" height="30" rx="5" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+  <text x="134" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="#e65100">ナンス ＝ ？（ここを変える）</text>
+
+  <line x1="234" y1="162" x2="288" y2="162" stroke="#455a64" stroke-width="2.5" marker-end="url(#g)"/>
+
+  <rect x="292" y="124" width="124" height="76" rx="10" fill="#e0f2f1" stroke="#00796b"/>
+  <text x="354" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#004d40">ハッシュ関数</text>
+  <text x="354" y="177" text-anchor="middle" font-size="13" fill="#004d40">SHA-256</text>
+
+  <line x1="418" y1="162" x2="450" y2="162" stroke="#455a64" stroke-width="2.5" marker-end="url(#g)"/>
+
+  <rect x="456" y="96" width="272" height="32" rx="6" fill="#ffffff" stroke="#b0bec5"/>
+  <text x="468" y="117" font-size="12" fill="#455a64">ナンス＝1　→ 9f2c e1d4 …</text>
+  <text x="716" y="117" text-anchor="end" font-size="12" fill="#c62828">はずれ</text>
+  <rect x="456" y="134" width="272" height="32" rx="6" fill="#ffffff" stroke="#b0bec5"/>
+  <text x="468" y="155" font-size="12" fill="#455a64">ナンス＝2　→ 3a71 0d8b …</text>
+  <text x="716" y="155" text-anchor="end" font-size="12" fill="#c62828">はずれ</text>
+  <text x="592" y="182" text-anchor="middle" font-size="13" fill="#78909c">⋮　何兆回も試す　⋮</text>
+  <rect x="456" y="192" width="272" height="34" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="468" y="214" font-size="12" fill="#1b5e20">ナンス＝58103 → <tspan font-weight="700">0000</tspan> 7b2e …</text>
+  <text x="716" y="214" text-anchor="end" font-size="13" font-weight="700" fill="#2e7d32">当たり！</text>
+
+  <text x="380" y="252" text-anchor="middle" font-size="12" fill="#37474f">先頭に0がたくさん並ぶ（＝決められた目標値より小さい）ハッシュ値が出たら当たり。予想する方法はなく、試すしかない。</text>
+
+  <!-- 下の段：鎖につなぐ -->
+  <rect x="16" y="276" width="728" height="168" rx="12" fill="#f5f7fa" stroke="#90a4ae"/>
+  <text x="32" y="302" font-size="14" font-weight="700" fill="#37474f">② 当たった人が、ブロックを鎖の最後につないで報酬をもらう</text>
+
+  <rect x="40" y="316" width="180" height="84" rx="10" fill="#ffffff" stroke="#3949ab"/>
+  <text x="130" y="338" text-anchor="middle" font-size="13" font-weight="700" fill="#1a237e">ブロック 100</text>
+  <text x="130" y="361" text-anchor="middle" font-size="11" fill="#455a64">前のハッシュ：0000 a91c…</text>
+  <text x="130" y="383" text-anchor="middle" font-size="11" fill="#455a64">取引データ／ナンス</text>
+
+  <line x1="222" y1="358" x2="286" y2="358" stroke="#455a64" stroke-width="2.5" marker-end="url(#g)"/>
+  <text x="254" y="348" text-anchor="middle" font-size="10" fill="#455a64">ハッシュ</text>
+
+  <rect x="290" y="316" width="180" height="84" rx="10" fill="#ffffff" stroke="#3949ab"/>
+  <text x="380" y="338" text-anchor="middle" font-size="13" font-weight="700" fill="#1a237e">ブロック 101</text>
+  <text x="380" y="361" text-anchor="middle" font-size="11" fill="#455a64">前のハッシュ：0000 3f07…</text>
+  <text x="380" y="383" text-anchor="middle" font-size="11" fill="#455a64">取引データ／ナンス</text>
+
+  <line x1="472" y1="358" x2="536" y2="358" stroke="#455a64" stroke-width="2.5" marker-end="url(#g)"/>
+  <text x="504" y="348" text-anchor="middle" font-size="10" fill="#455a64">ハッシュ</text>
+
+  <rect x="540" y="316" width="184" height="84" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="632" y="338" text-anchor="middle" font-size="13" font-weight="700" fill="#1b5e20">ブロック 102（NEW）</text>
+  <text x="632" y="361" text-anchor="middle" font-size="11" fill="#1b5e20">前のハッシュ：0000 c5d2…</text>
+  <text x="632" y="384" text-anchor="middle" font-size="11" font-weight="700" fill="#e65100">報酬：新しいコイン＋手数料</text>
+
+  <text x="380" y="428" text-anchor="middle" font-size="12" font-weight="700" fill="#c62828">昔のブロックを1か所でも書き換えると、それより後の「前のハッシュ」が全部合わなくなる → 改ざんがすぐばれる</text>
+</svg>

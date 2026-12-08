@@ -86,6 +86,7 @@ nav:
           - ゼロトラストとは: ch01/zero-trust.md
       - 第2章 情報セキュリティにおける脅威:
           - ch02/index.md
+          - 暗号資産マイニングとは: ch02/crypto-mining.md
       - 第3章 情報セキュリティにおける脆弱性:
           - ch03/index.md
           - XSSとCSRFの違い: ch03/xss-vs-csrf.md
